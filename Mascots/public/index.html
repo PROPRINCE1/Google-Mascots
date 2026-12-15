@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#4285F4" />
+    <meta
+      name="description"
+      content="Mascots — An addictive instant-play browser arcade minigame starring iconic Google-universe mascots!"
+    />
+    <title>Mascots — Google Universe Arcade</title>
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="Mascots game canvas"></canvas>
+
+      <!-- Top HUD -->
+      <header class="hud" aria-live="polite">
+        <div class="hud-left">
+          <div class="pill score-pill">
+            <span id="hud-score" class="score-val">0</span>
+            <span id="hud-best" class="best-val">BEST 0</span>
+          </div>
+          <div class="pill spark-pill" title="Total Sparks">
+            <span class="spark-star">✦</span>
+            <span id="hud-sparks">0</span>
+          </div>
+          <div id="hud-combo" class="pill combo-pill hidden">x2</div>
+        </div>
+
+        <div class="hud-center">
+          <div class="fever-wrap">
+            <span id="fever-label" class="fever-label">FEVER</span>
+            <div class="fever-track">
+              <div id="fever-fill" class="fever-fill"></div>
+            </div>
+          </div>
+          <div id="power-badges" class="power-badges"></div>
+        </div>
+
+        <div class="hud-right">
+          <button id="btn-music" class="icon-btn" type="button" aria-label="Toggle music" title="Toggle music">🎵</button>
+          <button id="btn-mute" class="icon-btn" type="button" aria-label="Toggle sound effects" title="Toggle SFX">🔊</button>
+          <button id="btn-pause" class="icon-btn hidden" type="button" aria-label="Pause game" title="Pause">⏸</button>
+        </div>
+      </header>
+
+      <!-- Mobile quick slam button -->
+      <button id="btn-slam" class="slam-btn hidden" type="button" aria-label="Fast drop">
+        ↓ SLAM
+      </button>
+
+      <!-- Brief onboarding hint -->
+      <div id="controls-hint" class="controls-hint hidden">
+        Tap / Space to Jump & Double-Jump · Swipe Down / ↓ to Slam
+      </div>
+
+      <!-- Start / Game Over Overlay -->
+      <main id="overlay-menu" class="overlay">
+        <section class="card" aria-label="Game Menu">
+          <button
+            id="btn-close-menu"
+            class="card-close-btn"
+            type="button"
+            aria-label="Close character selection"
+            title="Close"
+          >
+            ✕
+          </button>
+          <div class="brand-dots" aria-hidden="true">
+            <span class="dot blue"></span>
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+          </div>
+          <h1 id="menu-title" class="title">Mascots</h1>
+          <p id="menu-subtitle" class="subtitle">
+            Tap, jump &amp; trigger Hyper Fever across 4 worlds!
+          </p>
+
+          <div id="result-row" class="result-row hidden">
+            <div class="stat">
+              <span class="stat-label">SCORE</span>
+              <strong id="res-score" class="stat-val">0</strong>
+            </div>
+            <div class="stat">
+              <span class="stat-label">DISTANCE</span>
+              <strong id="res-dist" class="stat-val">0m</strong>
+            </div>
+            <div class="stat">
+              <span class="stat-label">SPARKS</span>
+              <strong id="res-sparks" class="stat-val">+0</strong>
+            </div>
+          </div>
+
+          <div id="mission-banner" class="mission-banner"></div>
+
+          <div id="mascot-grid" class="mascot-grid" role="listbox" aria-label="Choose mascot"></div>
+          <p id="selected-perk" class="perk-text"></p>
+
+          <button id="btn-play" class="play-btn" type="button">PLAY NOW</button>
+          <p class="footer-tip">Works offline · Space / Tap to jump · Hold with Droidy to glide</p>
+        </section>
+      </main>
+
+      <!-- Floating dock when character selection card is closed -->
+      <div id="idle-dock" class="idle-dock hidden">
+        <button id="btn-dock-play" class="dock-play-btn" type="button">PLAY</button>
+        <button id="btn-dock-menu" class="dock-menu-btn" type="button">MASCOTS</button>
+      </div>
+
+      <!-- Pause Overlay -->
+      <div id="overlay-pause" class="overlay hidden">
+        <section class="card compact">
+          <h2 class="title">Paused</h2>
+          <p class="subtitle">Take a breather — your dash is waiting.</p>
+          <div class="pause-actions">
+            <button id="btn-resume" class="play-btn" type="button">RESUME</button>
+            <button id="btn-restart-pause" class="secondary-btn" type="button">RESTART</button>
+            <button id="btn-quit-pause" class="secondary-btn danger-btn" type="button">QUIT TO MENU</button>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <script type="module" src="/js/main.js"></script>
+  </body>
+</html>
